@@ -1,0 +1,66 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+import unittest
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import override
+
+from roboquant.common.asset import Asset, Crypto, Forex, Option, Stock
+from roboquant.common.monetary import USD, Currency
+
+
+class TestAsset(unittest.TestCase):
+
+    def test_stock(self):
+        tesla = Stock("TSLA")
+        tesla.register()
+        self.assertEqual("TSLA", tesla.symbol)
+        self.assertEqual(USD, tesla.currency)
+
+        self.assertEqual(tesla, Stock.get_asset("TSLA"))
+        cv = tesla.value(Decimal(100), 150.0)
+        self.assertEqual(cv, 100*150.0)
+
+    def test_crypto(self):
+        btc = Crypto.from_symbol("BTC/USDT")
+        self.assertRaises(ValueError, Crypto.from_symbol, "ABCD")
+        self.assertEqual("BTC/USDT", btc.symbol)
+        self.assertEqual(Currency("USDT"), btc.currency)
+
+    def test_forex(self):
+        btc = Forex.from_symbol("EUR/USD")
+        btc2 = Forex.from_symbol("EURUSD")
+        self.assertEqual(btc.currency, btc2.currency)
+        self.assertRaises(ValueError, Forex.from_symbol, "ABCD")
+
+        self.assertEqual("EUR/USD", btc.symbol)
+        self.assertEqual(Currency("USD"), btc.currency)
+
+    def test_option(self):
+        tesla = Option("TSLA250228C00100000")
+        self.assertEqual("TSLA250228C00100000", tesla.symbol)
+        self.assertEqual(USD, tesla.currency)
+
+        cv = tesla.value(Decimal(100), 150.0)
+        self.assertEqual(cv, 100*150.0*100)
+
+    def test_custom_asset(self):
+
+        @dataclass(frozen=True)
+        class CustomAsset(Asset):
+
+            multiplier: int = 2
+
+            @override
+            def value(self, size: Decimal, price: float) -> float:
+                return super().value(size, price) * self.multiplier
+
+        a = CustomAsset("TEST/XYZ", Currency("XYZ"), multiplier=4)
+        a.register()
+        v = a.value(Decimal(100), 150.0)
+        self.assertEqual(v, 100 * 150.0 * 4)
+
+        self.assertEqual(a, CustomAsset.get_asset("TEST/XYZ"))
+
+
+if __name__ == "__main__":
+    unittest.main()

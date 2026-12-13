@@ -1,0 +1,56 @@
+{
+  "file_scan_exclusions": [
+    "**/.venv",
+    "**/.vscode",
+    "**/__pycache__",
+    "dist/",
+    "**/*.egg-info",
+    "**/.DS_Store",
+    ".idea",
+    "**/.*_cache",
+    "**/.git",
+  ],
+  "languages": {
+    "Python": {
+      "language_servers": [
+        "ruff",
+        "pyrefly",
+        "!ty",
+        "!pyright",
+        "!basedpyright",
+      ],
+      "tasks": {
+        "variables": {
+          "TEST_RUNNER": "unittest",
+        },
+      },
+    },
+  },
+  "lsp": {
+    "pyright": {
+      "settings": {
+        "python": {
+          "pythonPath": ".venv/bin/python",
+        },
+      },
+    },
+    "basedpyright": {
+      "settings": {
+        "python": {
+          "pythonPath": ".venv/bin/python",
+        },
+      },
+    },
+    "pyrefly": {
+      "binary": {
+        "path": ".venv/bin/pyrefly",
+        "arguments": ["lsp"],
+      },
+      "settings": {
+        "python": {
+          "pythonPath": ".venv/bin/python",
+        },
+      },
+    },
+  },
+}

@@ -1,0 +1,31 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+import unittest
+
+from roboquant.journals import MetricsJournal
+from roboquant.journals.scorecard import Scorecard
+from roboquant.run import run
+from roboquant.strategies.ema_crossover import EMACrossover
+from roboquant.util.metrics import AssetMetric, PNLMetric, RunMetric
+from tests.common import get_feed
+
+
+class TestJournal(unittest.TestCase):
+
+    def test_scorecard(self):
+        feed = get_feed()
+        strategy = EMACrossover()
+        journal = Scorecard(RunMetric())
+        run(feed, strategy, journal=journal)
+
+    def test_metrics_journal(self):
+        feed = get_feed()
+        strategy = EMACrossover()
+        journal = MetricsJournal(RunMetric(), AssetMetric(), PNLMetric())
+        run(feed, strategy, journal=journal)
+        self.assertTrue(journal.get_metric_names())
+        equity = journal.get_metrics("pnl/equity")
+        self.assertEqual(1218, len(equity))
+
+
+if __name__ == "__main__":
+    unittest.main()

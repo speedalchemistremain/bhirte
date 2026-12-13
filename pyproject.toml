@@ -1,0 +1,112 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[tool.ruff]
+line-length = 127
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E703", "E402"]  # use ; in notebook Python file
+
+[tool.ty.rules]
+unused-type-ignore-comment = "ignore"
+missing-type-argument = "error"
+# possibly-unresolved-reference = "warn"
+# unsound-return-statement = "error"
+
+[tool.pyright]
+typeCheckingMode = "standard"
+# reportPrivateImportUsage = "none"
+# reportMissingTypeStubs = "none"
+# reportUnknownMemberType = "none"
+# typeCheckingMode = "strict"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "roboquant"
+
+[tool.pyrefly]
+infer-with-first-use = false
+min-severity = "info"
+# project-excludes = ["tests/samples"]
+preset = "strict"
+
+[tool.pyrefly.errors]
+# implicit-any-empty-container = false
+# implicit-any-lambda = false
+
+[project]
+name = "roboquant"
+version = "2.9.6"
+authors = [{ name = "roboquant team", email = "info@roboquant.org" }]
+description = "A fast algorithmic trading platform with support for AI based strategies"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12, <3.15"
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Operating System :: OS Independent",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+keywords = [
+  "algorithmic",
+  "trading",
+  "machine learning",
+  "AI",
+  "investment",
+  "finance",
+  "crypto",
+  "stocks",
+  "exchange",
+  "forex",
+]
+dependencies = [
+  "numpy>2.0.0",
+  "requests>2.30.0",
+  "yfinance>=1.7.0",
+  "pyarrow>24.0.0",
+  "ta-lib==0.7.1",
+  "pandas>=2.2.0",
+  "matplotlib>=3.10.0",
+]
+
+[project.optional-dependencies]
+ai = [
+  "torch>=2.9.0",
+  "stable-baselines3>=2.9.0",
+  "sb3-contrib>=2.9.0",
+]
+extra = [
+  "ibind[oauth]>=0.1.22",
+  "alpaca-py>=0.43.5",
+  "ccxt>=4.5.65",
+  "tickerall>=0.1.16"
+]
+
+[project.urls]
+Homepage = "https://python.roboquant.py/"
+Repository = "https://github.com/neurallayer/roboquant.py.git"
+Issues = "https://github.com/neurallayer/roboquant.py/issues"
+
+[dependency-groups]
+dev = [
+  "python-dotenv>=1.1.0",
+  "ipykernel>=7.3.0",
+  "chronos-forecasting>=2.3.1",
+  "ty>=1.0.0",
+  "tensorboard>=2.21.0",
+  "jupyter-book>=2.1.6",
+  "pip>=26.2.1",
+  "pandas-stubs>=3.0.5.260730",
+]
